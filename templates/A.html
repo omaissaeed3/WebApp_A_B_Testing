@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+  <head><meta charset="utf-8"><title>Home A</title></head>
+  <body>
+    <h1>Version A</h1>
+    <p>Hello, {{ user }} — you are on <strong>A</strong>.</p>
+
+    <button id="cta-a-1">A: Primary CTA</button>
+    <button id="cta-a-2">A: Secondary CTA</button>
+
+    <script>
+      async function track(buttonId){
+        await fetch("/track", {
+          method: "POST",
+          headers: {"Content-Type":"application/json"},
+          body: JSON.stringify({button_id: buttonId})
+        });
+      }
+      document.getElementById("cta-a-1").onclick = () => track("cta-a-1");
+      document.getElementById("cta-a-2").onclick = () => track("cta-a-2");
+    </script>
+
+    <p><a href="/home">Refresh (should stay on A)</a></p>
+  </body>
+</html>
